@@ -1,3 +1,5 @@
+import type { PeriodOfDay } from '../types';
+
 export function getTimeString(date: Date) {
     const hours = date.getHours().toString().padStart(2, '0');
     const minutes = date.getMinutes().toString().padStart(2, '0');
@@ -27,13 +29,14 @@ export function getWeekNumber(date: Date) {
     return weekNumber;
 }
 
-export function getPeriodOfDay(hour: number) {
+export function getPeriodOfDay(hour: number): PeriodOfDay {
     if (hour >= 5 && hour < 12) {
         return 'morning';
     } else if (hour >= 12 && hour < 18) {
         return 'afternoon';
+    } else if (hour >= 18 && hour < 21) {
+        return 'evening';
     } else {
         return 'night';
     }
 }
-
